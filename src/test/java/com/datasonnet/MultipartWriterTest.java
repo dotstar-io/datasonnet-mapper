@@ -23,7 +23,7 @@ import com.datasonnet.util.TestResourceReader;
 import org.apache.commons.fileupload2.core.DiskFileItem;
 import org.apache.commons.fileupload2.core.FileUploadException;
 import org.apache.commons.fileupload2.core.RequestContext;
-import org.apache.commons.fileupload2.jakarta.JakartaServletDiskFileUpload;
+import org.apache.commons.fileupload2.jakarta.servlet6.JakartaServletDiskFileUpload;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
@@ -82,6 +82,11 @@ public class MultipartWriterTest {
                 @Override
                 public InputStream getInputStream() throws IOException {
                     return new ByteArrayInputStream(multiPart.toByteArray());
+                }
+
+                @Override
+                public boolean isMultipartRelated() {
+                    return false;
                 }
             });
             for (DiskFileItem part : parts) {

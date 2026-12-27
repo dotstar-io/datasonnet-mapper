@@ -25,7 +25,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.apache.commons.fileupload2.core.*;
-import org.apache.commons.fileupload2.jakarta.JakartaServletDiskFileUpload;
+import org.apache.commons.fileupload2.jakarta.servlet6.JakartaServletDiskFileUpload;
 import ujson.Value;
 
 import java.io.*;
@@ -110,6 +110,12 @@ public class MimeMultipartPlugin extends BaseJacksonDataFormatPlugin {
                     public InputStream getInputStream() throws IOException {
                         return finalMultipartData;
                     }
+
+                    @Override
+                    public boolean isMultipartRelated() {
+                        // getContentType() always says multipart/form-data
+                        return false;
+                    }
                 });
 
             for (FileItem part : parts) {
@@ -126,7 +132,7 @@ public class MimeMultipartPlugin extends BaseJacksonDataFormatPlugin {
                 result.add(partNode);
             }
 
-        } catch (FileUploadException e) {
+        } catch (IOException e) { // FileUploadException is one
             throw new PluginException("Unable to parse multipart data", e);
         }
 
