@@ -21,7 +21,7 @@
 
     <groupId>com.datasonnet</groupId>
     <artifactId>datasonnet-mapper</artifactId>
-    <version>3.0.2-ds2</version>
+    <version>3.0.2-ds3</version>
     <name>DataSonnet Mapper</name>
     <description>A transformation domain specific language</description>
     <url>https://github.com/datasonnet/datasonnet-mapper</url>
@@ -82,7 +82,7 @@
         <awaitility.version>4.2.0</awaitility.version>
         <bouncycastle.version>1.78.1</bouncycastle.version>
         <fastparse.version>2.3.0</fastparse.version>
-        <fileupload.version>2.0.0-M1</fileupload.version>
+        <fileupload.version>2.0.0-M5</fileupload.version>
         <hamcrest.version>2.2</hamcrest.version>
         <httpmime.version>4.5.14</httpmime.version>
         <jackson.version>2.15.3</jackson.version>
@@ -217,7 +217,7 @@
         </dependency>
         <dependency>
             <groupId>org.apache.commons</groupId>
-            <artifactId>commons-fileupload2-jakarta</artifactId>
+            <artifactId>commons-fileupload2-jakarta-servlet6</artifactId>
             <version>${fileupload.version}</version>
         </dependency>
         <!-- plugin deps: end -->
